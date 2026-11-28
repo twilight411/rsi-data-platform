@@ -76,7 +76,7 @@ export default function Workbench() {
           <Link href="/dev-examples-bird" style={{ padding: "8px 12px", borderRadius: "6px", border: "1px solid #cbd5e1", background: "#fff", color: "#1e293b", textDecoration: "none", fontSize: "14px" }}>
             BIRD 节点对照
           </Link>
-          <Link href="/case-workflows" style={{ padding: "8px 12px", borderRadius: "6px", border: "1px solid #cbd5e1", background: "#fff", color: "#1e293b", textDecoration: "none", fontSize: "14px" }}>BIRD / BEAVER 案例工作流</Link>
+          <Link href="/case-workflows" style={{ padding: "8px 12px", borderRadius: "6px", border: "1px solid #cbd5e1", background: "#fff", color: "#1e293b", textDecoration: "none", fontSize: "14px" }}>Spider / BIRD / BEAVER 案例工作流</Link>
           <button type="button" onClick={runDiagram} disabled={running}>
             {running ? "运行中…" : "运行编排"}
           </button>
