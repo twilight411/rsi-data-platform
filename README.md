@@ -1,6 +1,6 @@
 # RSI 数据平台
 
-Next.js 前端包含首页 Java 联调、原生编排画布、Memory 工作流、实验看板和 BIRD / BEAVER 案例页。[后端及 20 题文件](https://github.com/twilight411/rsi-data-spring-boot) · [画布源码](https://github.com/twilight411/rsi-data-visual)
+Next.js 前端包含首页 Java 联调、原生编排画布、Memory 工作流、实验看板和 BIRD / BEAVER 案例页。[后端及 46 题文件](https://github.com/twilight411/rsi-data-spring-boot) · [画布源码](https://github.com/twilight411/rsi-data-visual)
 
 ## 本地启动
 
@@ -19,7 +19,7 @@ $env:RSI_BACKEND_URL = 'http://127.0.0.1:30845'
 pnpm.cmd dev --hostname 127.0.0.1 --port 3001
 ```
 
-启动后访问 [首页](http://127.0.0.1:3001/)、[原生画布](http://127.0.0.1:3001/visual-editor) 或 [20 题工作流](http://127.0.0.1:3001/case-workflows)。首页连接 Java 后端。案例页通过开发代理连接 Python 工作流服务 8790，从本地 SQLite 或 MySQL 运行。实验看板展示冻结统计和选定案例明细。历史实时单题入口需要原 Memory 边车，历史 BIRD 双臂入口需要试点 Java 路由和回放材料。
+启动后访问 [首页](http://127.0.0.1:3001/)、[原生画布](http://127.0.0.1:3001/visual-editor) 或 [BIRD 36 题与 BEAVER 10 题工作流](http://127.0.0.1:3001/case-workflows)。首页连接 Java 后端。案例页通过开发代理连接 Python 工作流服务 8790，从本地 SQLite 或 MySQL 运行。实验看板展示冻结统计和选定案例明细。历史实时单题入口需要原 Memory 边车，历史 BIRD 双臂入口需要试点 Java 路由和回放材料。
 
 
 ## 上游说明
