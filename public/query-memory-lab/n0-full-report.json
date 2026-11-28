@@ -1,0 +1,284 @@
+{
+  "model": "deepseek-flash",
+  "release_id": "n3-qm-shadow-2026-r3",
+  "db_version": "bird-dev-2024-sqlite-v1",
+  "metric": "BIRD SQLite exact set EX",
+  "timeout_seconds": 30,
+  "summary": {
+    "questions": 1534,
+    "ex": 983,
+    "has_sql": 1507,
+    "delivered": 1409,
+    "n0_degraded": 70,
+    "n0_multiple_interpretations": 532,
+    "n4_retried": 31,
+    "execution_timeouts": 16,
+    "gold_errors": 2,
+    "first_failed_at_N5": 98,
+    "first_failed_at_N4": 18,
+    "first_failed_at_N0": 3,
+    "first_failed_at_N1": 6
+  },
+  "by_db": {
+    "california_schools": {
+      "questions": 89,
+      "ex": 57
+    },
+    "financial": {
+      "questions": 106,
+      "ex": 65
+    },
+    "toxicology": {
+      "questions": 145,
+      "ex": 86
+    },
+    "card_games": {
+      "questions": 191,
+      "ex": 112
+    },
+    "codebase_community": {
+      "questions": 186,
+      "ex": 120
+    },
+    "superhero": {
+      "questions": 129,
+      "ex": 115
+    },
+    "formula_1": {
+      "questions": 174,
+      "ex": 97
+    },
+    "european_football_2": {
+      "questions": 129,
+      "ex": 82
+    },
+    "thrombosis_prediction": {
+      "questions": 163,
+      "ex": 77
+    },
+    "student_club": {
+      "questions": 158,
+      "ex": 129
+    },
+    "debit_card_specializing": {
+      "questions": 64,
+      "ex": 43
+    }
+  },
+  "by_difficulty": {
+    "simple": {
+      "questions": 925,
+      "ex": 654
+    },
+    "moderate": {
+      "questions": 464,
+      "ex": 256
+    },
+    "challenging": {
+      "questions": 145,
+      "ex": 73
+    }
+  },
+  "cases": {
+    "D24-0009": {
+      "case_id": "D24-0009",
+      "db_id": "california_schools",
+      "question": "Among the schools with the average score in Math over 560 in the SAT test, how many schools are directly charter-funded?",
+      "difficulty": "simple",
+      "sql": "SELECT COUNT(DISTINCT frpm.CDSCode) AS count FROM satscores JOIN frpm ON satscores.cds = frpm.CDSCode WHERE satscores.AvgScrMath > 560 AND frpm.\"Charter Funding Type\" = 'Directly funded'",
+      "ex": 1,
+      "execution_error": null,
+      "seconds": 0.015,
+      "gold_error": null,
+      "gold_seconds": 0.0,
+      "n0_degraded_reason": null,
+      "n0_issues": [],
+      "n0_interpretations": 1,
+      "n4_attempts": 1,
+      "delivery_status": "done",
+      "n5_error": null,
+      "first_failed_stage": null,
+      "workflow_error": null
+    },
+    "D24-0048": {
+      "case_id": "D24-0048",
+      "db_id": "california_schools",
+      "question": "What is the ratio of merged Unified School District schools in Orange County to merged Elementary School District schools?",
+      "difficulty": "moderate",
+      "sql": "SELECT CAST(SUM(CASE WHEN DOC = '54' THEN 1 ELSE 0 END) AS REAL) / NULLIF(SUM(CASE WHEN DOC = '52' THEN 1 ELSE 0 END), 0) AS ratio FROM schools WHERE StatusType = 'Merged' AND County = 'Orange'",
+      "ex": 1,
+      "execution_error": null,
+      "seconds": 0.031,
+      "gold_error": null,
+      "gold_seconds": 0.032,
+      "n0_degraded_reason": null,
+      "n0_issues": [],
+      "n0_interpretations": 2,
+      "n4_attempts": 1,
+      "delivery_status": "done",
+      "n5_error": null,
+      "first_failed_stage": null,
+      "workflow_error": null
+    },
+    "D24-0199": {
+      "case_id": "D24-0199",
+      "db_id": "toxicology",
+      "question": "In the molecule containing sodium atoms, how many are non-carcinogenic?",
+      "difficulty": "simple",
+      "sql": "SELECT COUNT(*) AS count FROM atom a JOIN molecule m ON a.molecule_id = m.molecule_id WHERE a.element = 'na' AND m.label = '-'",
+      "ex": 0,
+      "execution_error": null,
+      "seconds": 0.016,
+      "gold_error": null,
+      "gold_seconds": 0.0,
+      "n0_degraded_reason": null,
+      "n0_issues": [],
+      "n0_interpretations": 2,
+      "n4_attempts": 1,
+      "delivery_status": "done",
+      "n5_error": null,
+      "first_failed_stage": null,
+      "workflow_error": null
+    },
+    "D24-0440": {
+      "case_id": "D24-0440",
+      "db_id": "card_games",
+      "question": "Which foreign language used by \"A Pedra Fellwar\"?",
+      "difficulty": "simple",
+      "sql": "SELECT DISTINCT language FROM foreign_data WHERE name = 'A Pedra Fellwar'",
+      "ex": 1,
+      "execution_error": null,
+      "seconds": 0.719,
+      "gold_error": null,
+      "gold_seconds": 0.688,
+      "n0_degraded_reason": null,
+      "n0_issues": [],
+      "n0_interpretations": 1,
+      "n4_attempts": 1,
+      "delivery_status": "done",
+      "n5_error": null,
+      "first_failed_stage": null,
+      "workflow_error": null
+    },
+    "D24-0882": {
+      "case_id": "D24-0882",
+      "db_id": "formula_1",
+      "question": "Which year was the first Singapore Grand Prix?",
+      "difficulty": "simple",
+      "sql": "SELECT MIN(year) AS year FROM races WHERE name = 'Singapore Grand Prix'",
+      "ex": 1,
+      "execution_error": null,
+      "seconds": 0.0,
+      "gold_error": null,
+      "gold_seconds": 0.0,
+      "n0_degraded_reason": null,
+      "n0_issues": [],
+      "n0_interpretations": 1,
+      "n4_attempts": 1,
+      "delivery_status": "done",
+      "n5_error": null,
+      "first_failed_stage": null,
+      "workflow_error": null
+    },
+    "D24-1013": {
+      "case_id": "D24-1013",
+      "db_id": "formula_1",
+      "question": "What is the lap record for the Austrian Grand Prix Circuit?",
+      "difficulty": "simple",
+      "sql": "SELECT lapTimes.time AS lap_record FROM lapTimes JOIN races ON lapTimes.raceId = races.raceId JOIN circuits ON races.circuitId = circuits.circuitId WHERE circuits.name = 'Red Bull Ring' AND lapTimes.milliseconds IS NOT NULL ORDER BY lapTimes.milliseconds ASC LIMIT 1",
+      "ex": 1,
+      "execution_error": null,
+      "seconds": 0.235,
+      "gold_error": null,
+      "gold_seconds": 0.0,
+      "n0_degraded_reason": null,
+      "n0_issues": [],
+      "n0_interpretations": 1,
+      "n4_attempts": 1,
+      "delivery_status": "done",
+      "n5_error": null,
+      "first_failed_stage": null,
+      "workflow_error": null
+    },
+    "D24-1015": {
+      "case_id": "D24-1015",
+      "db_id": "formula_1",
+      "question": "In which Formula_1 race was the lap record for the Austrian Grand Prix Circuit set?",
+      "difficulty": "moderate",
+      "sql": "SELECT r.name AS race FROM lapTimes lt JOIN races r ON r.raceId = lt.raceId JOIN circuits c ON c.circuitId = r.circuitId WHERE c.country = 'Austria' AND lt.milliseconds IS NOT NULL ORDER BY lt.milliseconds ASC LIMIT 1",
+      "ex": 1,
+      "execution_error": null,
+      "seconds": 0.125,
+      "gold_error": null,
+      "gold_seconds": 2.765,
+      "n0_degraded_reason": null,
+      "n0_issues": [],
+      "n0_interpretations": 1,
+      "n4_attempts": 1,
+      "delivery_status": "done",
+      "n5_error": null,
+      "first_failed_stage": null,
+      "workflow_error": null
+    },
+    "D24-1016": {
+      "case_id": "D24-1016",
+      "db_id": "formula_1",
+      "question": "In the race a driver set the lap record for the Austrian Grand Prix Circuit, how long did he spent at the pit stop at that same race?",
+      "difficulty": "challenging",
+      "sql": "SELECT ps.duration FROM pitStops AS ps JOIN (SELECT lt.raceId, lt.driverId FROM lapTimes AS lt JOIN races AS ra ON ra.raceId = lt.raceId WHERE ra.circuitId IN (SELECT ra2.circuitId FROM races AS ra2 WHERE ra2.name = 'Austrian Grand Prix') AND lt.milliseconds IS NOT NULL ORDER BY lt.milliseconds ASC LIMIT 1) AS rec ON ps.raceId = rec.raceId AND ps.driverId = rec.driverId",
+      "ex": 1,
+      "execution_error": null,
+      "seconds": 0.125,
+      "gold_error": null,
+      "gold_seconds": 2.765,
+      "n0_degraded_reason": null,
+      "n0_issues": [],
+      "n0_interpretations": 2,
+      "n4_attempts": 1,
+      "delivery_status": "done",
+      "n5_error": null,
+      "first_failed_stage": null,
+      "workflow_error": null
+    },
+    "D24-1258": {
+      "case_id": "D24-1258",
+      "db_id": "thrombosis_prediction",
+      "question": "How many patients with a normal Rhuematoid Factor has a positive measure of degree of coagulation?",
+      "difficulty": "moderate",
+      "sql": "SELECT COUNT(DISTINCT p.ID) AS count FROM Patient p JOIN Laboratory l ON l.ID = p.ID JOIN Examination e ON e.ID = p.ID WHERE l.RA IN ('-', '+-') AND e.KCT = '+'",
+      "ex": 1,
+      "execution_error": null,
+      "seconds": 0.0,
+      "gold_error": null,
+      "gold_seconds": 0.0,
+      "n0_degraded_reason": null,
+      "n0_issues": [],
+      "n0_interpretations": 1,
+      "n4_attempts": 1,
+      "delivery_status": "done",
+      "n5_error": null,
+      "first_failed_stage": null,
+      "workflow_error": null
+    },
+    "D24-1475": {
+      "case_id": "D24-1475",
+      "db_id": "debit_card_specializing",
+      "question": "How many customers in KAM had a consumption of less than 30,000 for the year 2012?",
+      "difficulty": "moderate",
+      "sql": "SELECT COUNT(*) AS customer_count FROM (SELECT c.CustomerID FROM customers c JOIN yearmonth y ON y.CustomerID = c.CustomerID WHERE c.Segment = 'KAM' AND y.Date BETWEEN '201201' AND '201212' GROUP BY c.CustomerID HAVING SUM(y.Consumption) < 30000) AS qualified_customers",
+      "ex": 1,
+      "execution_error": null,
+      "seconds": 0.562,
+      "gold_error": null,
+      "gold_seconds": 0.297,
+      "n0_degraded_reason": null,
+      "n0_issues": [],
+      "n0_interpretations": 3,
+      "n4_attempts": 1,
+      "delivery_status": "done",
+      "n5_error": null,
+      "first_failed_stage": null,
+      "workflow_error": null
+    }
+  }
+}

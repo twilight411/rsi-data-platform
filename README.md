@@ -1,3 +1,29 @@
+# RSI 数据平台
+
+Next.js 前端包含首页 Java 联调、原生编排画布、Memory 工作流、实验看板和 BIRD / BEAVER 案例页。[后端及 20 题文件](https://github.com/twilight411/rsi-data-spring-boot) · [画布源码](https://github.com/twilight411/rsi-data-visual)
+
+## 本地启动
+
+用 nvm 安装并启用 Node.js 24.11.1。准备 pnpm 10.32.1，将本仓库和 rsi-data-visual 克隆到同一父目录。
+
+```powershell
+node -v
+npm.cmd install -g pnpm@10.32.1
+Push-Location ../rsi-data-visual
+pnpm.cmd dlx yarn@1.22.22 install --frozen-lockfile --ignore-scripts
+pnpm.cmd dlx esbuild@0.25.12 demo/index.tsx --bundle --minify --platform=browser --target=es2020 --loader:.svg=dataurl --loader:.png=dataurl --loader:.jpg=dataurl --outfile=../rsi-data-platform/public/rsi-visual/index.js
+Copy-Item ../rsi-data-platform/public/rsi-visual/index.js ../rsi-data-platform/public/visual/diagram.js
+Pop-Location
+pnpm.cmd install --frozen-lockfile
+$env:RSI_BACKEND_URL = 'http://127.0.0.1:30845'
+pnpm.cmd dev --hostname 127.0.0.1 --port 3001
+```
+
+启动后访问 [首页](http://127.0.0.1:3001/)、[原生画布](http://127.0.0.1:3001/visual-editor) 或 [20 题工作流](http://127.0.0.1:3001/case-workflows)。首页连接 Java 后端。案例页通过开发代理连接 Python 工作流服务 8790，从本地 SQLite 或 MySQL 运行。实验看板展示冻结统计和选定案例明细。历史实时单题入口需要原 Memory 边车，历史 BIRD 双臂入口需要试点 Java 路由和回放材料。
+
+
+## 上游说明
+
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
 ## Getting Started

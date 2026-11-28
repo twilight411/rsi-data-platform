@@ -4,7 +4,7 @@ const nextConfig: NextConfig = {
   typescript: {
     ignoreBuildErrors: true,
   },
-  output: 'export',
+  ...(process.env.NODE_ENV === 'production' ? { output: 'export' } : {}),
   images: {
     unoptimized: true,
     localPatterns: [
@@ -19,6 +19,48 @@ const nextConfig: NextConfig = {
     }
 
     return [
+      {
+        source: "/api/engine/flow",
+        destination: `${process.env.RSI_BACKEND_URL ?? "http://127.0.0.1:30845"}/api/engine/flow`,
+      },
+      ...(process.env.RSI_SPRING_URL ? [{
+        source: "/rsi-spring/api-docs",
+        destination: new URL("/v2/api-docs", process.env.RSI_SPRING_URL).href,
+      }, {
+        source: "/rsi-spring/bird/summary",
+        destination: new URL("/api/local/bird/summary", process.env.RSI_SPRING_URL).href,
+      }, {
+        source: "/rsi-spring/bird-workflow/:path*",
+        destination: new URL("/api/local/bird-workflow/:path*", process.env.RSI_SPRING_URL).href,
+      }] : []),
+      {
+        source: "/rsi-case-api/:path*",
+        destination: `${process.env.RSI_CASE_API_URL ?? "http://127.0.0.1:8790"}/:path*`,
+      },
+      {
+        source: "/rsi-memory-api/:path*",
+        destination: "http://127.0.0.1:8765/:path*",
+      },
+      {
+        source: "/rsi-bird-status/progress",
+        destination: "http://127.0.0.1:8766/progress",
+      },
+      {
+        source: "/rsi-bird-status/cases/:id",
+        destination: "http://127.0.0.1:8766/cases/:id",
+      },
+      {
+        source: "/rsi-bird-comparison/cases/:id",
+        destination: "http://127.0.0.1:8767/cases/:id",
+      },
+      {
+        source: "/rsi-bird-pair/progress",
+        destination: "http://127.0.0.1:8768/progress",
+      },
+      {
+        source: "/rsi-bird-pair/cases/:id",
+        destination: "http://127.0.0.1:8768/cases/:id",
+      },
       {
         source: "/mall-dialogue/:path*",
         destination: "http://127.0.0.1:30432/:path*",
